@@ -1,0 +1,795 @@
+/* =========================
+   RESET & BASE
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+.font-dancing {
+    font-family: 'Dancing Script', cursive;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   PARTICLES & DECORATION
+========================= */
+#particles-js {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.floating-decoration {
+    position: fixed;
+    font-size: 3rem;
+    opacity: 0.2;
+    z-index: 105;
+    animation: bounce 3s infinite ease-in-out;
+}
+
+.decoration-1 {
+    top: 10%;
+    left: 5%;
+}
+
+.decoration-2 {
+    top: 30%;
+    right: 5%;
+    animation-delay: 1s;
+}
+
+.decoration-3 {
+    bottom: 15%;
+    left: 10%;
+    animation-delay: 2s;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+
+/* =========================
+   OVERLAYS & CARDS
+========================= */
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 300;
+}
+
+#loading-screen {
+    background: white;
+}
+
+#readiness-section {
+    background: linear-gradient(135deg, #ecfdf5, #ffffff, #eff6ff);
+}
+
+#quiz-section {
+    background: linear-gradient(135deg, #f0f9ff, #ffffff, #f0fdf4);
+}
+
+.card {
+    width: 100%;
+    max-width: 450px;
+    padding: 2rem;
+    text-align: center;
+
+    background: white;
+    border-radius: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+
+/* =========================
+   COMPONENTS
+========================= */
+.loader {
+    width: 50px;
+    height: 50px;
+
+    border: 5px solid #f1f5f9;
+    border-top-color: #10b981;
+    border-right-color: #3b82f6;
+    border-radius: 50%;
+
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-text {
+    margin-top: 20px;
+    color: #059669;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* BUTTONS */
+.btn {
+    width: 100%;
+    padding: 1rem;
+
+    border: none;
+    border-radius: 1rem;
+
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #10b981, #0d9488);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(to right, #34d399, #10b981);
+    color: white;
+}
+
+.btn-blue {
+    background: linear-gradient(to right, #93c5fd, #60a5fa);
+    color: white;
+}
+
+.btn-ghost {
+    background: #f1f5f9;
+    color: #94a3b8;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+/* PROGRESS */
+.progress-container {
+    margin-top: 30px;
+    height: 10px;
+
+    background: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+
+    background: linear-gradient(to right, #10b981, #3b82f6);
+    transition: width 0.5s;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+    height: 90vh;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    text-align: center;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    opacity: 0.4;
+    filter: brightness(0.8);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0),
+        rgba(248, 250, 252, 1)
+    );
+}
+
+.badge {
+    padding: 5px 20px;
+
+    background: #ecfdf5;
+    color: #059669;
+
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    margin: 10px 0;
+    font-size: clamp(4rem, 10vw, 8rem);
+    color: #064e3b;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #1e3a8a;
+}
+
+
+/* =========================
+   GALLERY SECTION
+========================= */
+.gallery-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 3.5rem;
+    color: #1e3a8a;
+}
+
+.divider {
+    width: 80px;
+    height: 5px;
+    margin: 10px auto;
+
+    background: #34d399;
+    border-radius: 10px;
+}
+
+.gallery-grid {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+
+/* CARD FOTO */
+.photo-card {
+    padding: 15px;
+
+    background: white;
+    border-radius: 2rem;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.5s;
+}
+
+.photo-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(16, 185, 129, 0.1);
+}
+
+.img-wrapper {
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 1.5rem;
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.photo-card:hover img {
+    scale: 1.1;
+}
+
+.step-tag {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+
+    padding: 5px 15px;
+    border-radius: 50px;
+
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: white;
+}
+
+.tag-emerald {
+    background: #10b981;
+}
+
+.tag-blue {
+    background: #3b82f6;
+}
+
+.card-body {
+    padding: 20px;
+    text-align: center;
+}
+
+.card-body h3 {
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+    color: #334155;
+}
+
+.card-body p {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #64748b;
+}
+
+
+/* =========================
+   MESSAGE SECTION
+========================= */
+.message-section {
+    padding: 80px 20px;
+    background: #f0fdfa;
+}
+
+.message-card {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem;
+
+    background: white;
+    border-radius: 3rem;
+    text-align: center;
+    position: relative;
+
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
+}
+
+.quote-mark {
+    font-size: 8rem;
+    line-height: 0;
+    margin-bottom: 30px;
+    color: #d1fae5;
+}
+
+.message-card h2 {
+    margin-bottom: 30px;
+    font-size: 3rem;
+    color: #1d4ed8;
+}
+
+.message-content p {
+    margin-bottom: 20px;
+
+    font-size: 1.2rem;
+    line-height: 1.8;
+    font-style: italic;
+    color: #475569;
+}
+
+.footer-emojis {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.footer-emojis div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-emojis span {
+    font-size: 0.6rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+
+/* =========================
+   GIFT SECTION
+========================= */
+.gift-container {
+    position: relative;
+    scale: 1.5;
+    margin-bottom: 50px;
+}
+
+.gift-box {
+    font-size: 6rem;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.gift-glow {
+    position: absolute;
+    inset: -20px;
+
+    background: #6ee7b7;
+    opacity: 0.3;
+    border-radius: 50%;
+    filter: blur(40px);
+}
+
+.gift-hint {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2563eb;
+
+    animation: bounce 2s infinite;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.footer-brand {
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #059669;
+}
+
+.footer-icons {
+    margin: 15px 0;
+    font-size: 1.5rem;
+}
+
+.footer-copy {
+    font-size: 0.6rem;
+    font-style: italic;
+    color: #94a3b8;
+}
+
+/* =========================
+   READINESS SECTION FIX
+========================= */
+#readiness-section {
+    background: linear-gradient(135deg, #e6f7f1, #ffffff, #eef4ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CARD KHUSUS */
+#readiness-section .card {
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+
+    border-radius: 2rem;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* EMOJI ATAS */
+#readiness-section .emoji-header {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* JUDUL */
+#readiness-section .card-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* BUTTON GROUP */
+#readiness-section .button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* BUTTON PRIMARY */
+#readiness-section .btn-primary {
+    background: linear-gradient(to right, #10b981, #14b8a6);
+    color: white;
+    font-size: 0.95rem;
+    border-radius: 1rem;
+}
+
+/* BUTTON GHOST */
+#readiness-section .btn-ghost {
+    background: #e5e7eb;
+    color: #64748b;
+    border-radius: 1rem;
+}
+
+/* HOVER EFFECT LEBIH HALUS */
+#readiness-section .btn:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================
+   QUIZ SECTION FIX
+========================= */
+
+/* card lebih rapi & proporsional */
+#quiz-section .card {
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+    border-radius: 2rem;
+}
+
+/* emoji marah 😤 lebih standout */
+#quiz-section .emoji-header {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    animation: shake 1.5s infinite;
+}
+
+/* animasi marah */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+/* judul */
+#quiz-section .section-title {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+/* pertanyaan biar rapi */
+#quiz-section .question {
+    font-size: 0.95rem;
+    color: #475569;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* tombol lebih rapi & sejajar */
+#quiz-section .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* tombol lebih balance */
+#quiz-section .btn-success {
+    background: linear-gradient(to right, #10b981, #34d399);
+}
+
+#quiz-section .btn-blue {
+    background: linear-gradient(to right, #60a5fa, #3b82f6);
+}
+
+/* progress lebih halus */
+#quiz-section .progress-container {
+    margin-top: 20px;
+    height: 8px;
+}
+
+#quiz-section .progress-bar {
+    border-radius: 10px;
+}
+
+/* =========================
+   MAIN CONTENT ENHANCEMENT
+========================= */
+
+/* biar smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* animasi muncul saat scroll */
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.fade-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================
+   HERO IMPROVEMENT
+========================= */
+.hero-content {
+    animation: fadeHero 1.2s ease;
+}
+
+@keyframes fadeHero {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* emoji hero biar hidup */
+.hero-emojis {
+    margin-top: 15px;
+    font-size: 1.5rem;
+    animation: floatEmoji 3s infinite ease-in-out;
+}
+
+@keyframes floatEmoji {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+
+/* =========================
+   GALLERY IMPROVEMENT
+========================= */
+
+/* animasi card muncul */
+.photo-card {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.photo-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* efek hover lebih modern */
+.photo-card:hover {
+    transform: translateY(-15px) scale(1.02);
+}
+
+/* gambar lebih smooth */
+.img-wrapper img {
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.05);
+}
+
+
+/* =========================
+   MESSAGE SECTION IMPROVEMENT
+========================= */
+
+/* animasi masuk */
+.message-card {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+.message-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* efek glow halus */
+.message-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 3rem;
+    background: linear-gradient(120deg, transparent, rgba(16,185,129,0.1), transparent);
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.message-card:hover::before {
+    opacity: 1;
+}
+
+
+/* =========================
+   FOOTER IMPROVEMENT
+========================= */
+footer {
+    background: linear-gradient(to top, #ecfdf5, transparent);
+}
+
+
+/* =========================
+   SCROLL ANIMATION SCRIPT SUPPORT
+========================= */
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (min-width: 1024px) {
+    .card-2 {
+        margin-top: 80px;
+    }
+} 

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special For You! ✨</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="floating-decoration decoration-1">🎈</div>
+    <div class="floating-decoration decoration-2">🎁</div>
+    <div class="floating-decoration decoration-3">✨</div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-memories.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="loading-screen" class="overlay">
+        <div class="loader"></div>
+        <p class="loading-text">Sabarr Woiii Sabarr...</p>
+    </div>
+
+    <div id="readiness-section" class="overlay hidden">
+        <div class="card glass-card animate__animated animate__zoomIn">
+            <div class="emoji-header">🤔</div>
+            <h2 class="card-title">EMM SEBELUM MASUK, AKU ADA PERTANYAAN NIH, BERSEDIA JAWAB??</h2>
+            <div class="button-group">
+                <button onclick="goToQuiz()" class="btn btn-primary">BERSEDIA! ✨</button>
+                <button onclick="alert('Dih, gak ada pilihan lain pokoknya harus bersedia! 😜')"
+                    class="btn btn-ghost">Gak ah..</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz-section" class="overlay hidden">
+        <div class="card white-card animate__animated">
+            <div class="emoji-header">😤</div>
+            <h2 class="section-title">Jawab Ya Cebol!</h2>
+            <p id="question-text" class="question">Loading...</p>
+            <div class="quiz-options">
+                <button onclick="handleAnswer(true)" class="btn btn-success">Iyaa Sayang!</button>
+                <button onclick="handleAnswer(false)" class="btn btn-blue">Enggak 😜</button>
+            </div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gift-section" class="overlay hidden">
+        <div class="gift-container">
+            <div id="gift-box" onclick="openGift()" class="gift-box animate__animated animate__tada animate__infinite">
+                🎁</div>
+            <div class="gift-glow"></div>
+        </div>
+        <p class="gift-hint">Coba Click Kadonya!</p>
+    </div>
+
+    <main id="main-content" class="hidden">
+        <section class="hero">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=1600" alt="Background">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content animate__animated animate__zoomIn">
+                <span class="badge">Your special day</span>
+                <h1 class="hero-title font-dancing">Happy Birthday</h1>
+                <p class="hero-subtitle">Ceboll Sayangg✨</p>
+                <div class="hero-emojis">🎈💖🎈</div>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <div class="section-header">
+                <h2 class="font-dancing">Memory</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="photo-card card-1">
+                    <div class="img-wrapper">
+                        <img src="img/gambar 3.jpg" alt="Foto 1">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="font-dancing">Paskibraka 2024</h3>
+                        <p>"Inget nggak foto pertama ini? Pertama Kali Fotbar💘"</p>
+                    </div>
+                </div>
+
+                <div class="photo-card card-2">
+                    <div class="img-wrapper">
+                        <img src="img/gambar 2.jpg" alt="Foto 2">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="font-dancing">Random</h3>
+                        <p>"Pose awurr tapi lucuu 💕."</p>
+                    </div>
+                </div>
+
+                <div class="photo-card card-3">
+                    <div class="img-wrapper">
+                        <img src="img/gambar 1.jpg" alt="Foto 3">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="font-dancing">Luh Ayu Sekar Dewi Parwati</h3>
+                        <p>💕💕💕</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="message-section">
+            <div class="message-card">
+                <div class="quote-mark">“</div>
+                <h2 class="font-dancing">For You Baby</h2>
+                <div class="message-content">
+                    <p>Selamat ulang tahun cantik, pada 16-04-2026 kamu sudah bertambah usia menjadi 18 tahun.</p>
+                    <p>Tetaplah jadi <strong>hijau</strong> yang menenangkan dan <strong>biru</strong> yang mendamaikan.
+                    </p>
+                    <p>Astungkara apa yang kamu impikan tergapai dan tercapai sayang, selalu rendah hati dan ingat pada
+                        dirimu sayang.</p>
+
+                    <p>Aku cuma mau bilang makasih, karena kamu udah hadir di hidup aku dan jadi bagian penting
+                        yang gak bisa aku gantikan sama apapun.</p>
+                    <p>Makasih juga udah sabar ngadepin aku, yang kadang nyebelin, kadang bikin kesel, tapi kamu tetap
+                        stay di sini 💖 </p>
+                    <p>Semoga di umur kamu sekarang, kamu makin kuat, makin dewasa, tapi tetap jadi kamu yang aku
+                        kenal—yang ceria, yang manja dan semuanya!.</p>
+                    <p>Jika kamu ngerasa capek ngehadapin harinya, inget ya… aku selalu ada buat kamu disini,
+                        selalu dukung kamu apapun itu.</p>
+                    <p>Jangan pernah ngerasa sendirian ya sayang, karena kamu punya aku di sini 💖</p>
+
+                    <p>I love you more than words can say ❤️✨</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p class="footer-brand">Special Digital Gift From Wahyon</p>
+            <div class="footer-icons">💌</div>
+            <p class="footer-copy">© 2026 - From I Gusti Made Dion Garitna Arya Putra <b>For My Person favorit</b></p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <audio id="bgMusic" loop>
+    <source src="music/lagu.mp3" type="audio/mpeg">
+</audio>
+</body>
+
+</html>
